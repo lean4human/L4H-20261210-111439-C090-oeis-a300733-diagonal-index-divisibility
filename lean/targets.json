@@ -24,6 +24,30 @@
           "value": "该猜想把系数能否被自身下标整除，与指数随该下标变化的形式代入联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The vanishing domain starts at degree two as in the example and PARI recurrence after initial coefficients 1, 1. At degree one the diagonal coefficient is one and the divisibility assertion still applies.",
+        "correspondence": {
+          "conclusion": "For every natural n at least one, the integer n divides the degree-n coefficient of A. The registered proposition is the positive conjecture.",
+          "correspondence": "`PowerSeries ℤ` and `coeff` encode the series and its coefficients. `X * invOfUnit A 1 ^ (3 * n)` encodes the inner series. The two quantified index bounds and the divisor orientation match the displayed formulas.",
+          "definitions": "A is an ordinary integer formal power series with a(n) its degree-n coefficient. The quotient in the substitution is multiplication of x by the 3n-th power of the unit inverse of A.",
+          "hypotheses": "The integer series has constant and linear coefficients one. For each natural n at least two, its indicated formal substitution has degree-n coefficient zero.",
+          "reviewer": "site-review-GqW5YUXWh9NV50S7Hp4q3v0z-E1ojDpi3clc834_XGQ",
+          "scope": "A300733's single conjecture is covered. A300732 and A300734 concern other exponents. Cross-referenced A266489 has its own conjectures and its own normalized series.",
+          "source_statement": "A300733 COMMENTS states “Conjecture: n divides a(n) for n>=1.” NAME, OFFSET, EXAMPLE and PROG locate the intended sequence."
+        },
+        "dependencies": "The frozen target only imports Mathlib. The pinned TrureTuring existence and uniqueness declarations justify correspondence to the intended series and support the solution reference separately.",
+        "domains": "The coefficient ring is ℤ, and all formal exponents and indices are natural numbers including zero. In the conclusion n is cast to ℤ for divisibility.",
+        "evidence": {
+          "audit_sha256": "974ba76fe9a67935076b23b0e306ecfbb6aee0fe2adde2802bda89d9102820a5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "44213315b0bb5dfd283a9541a6c1d6d94497b47a36e6e3eedada194af5605e32"
+        },
+        "nonvacuity": "Specializing the fixed `generating_equation` to n ↦ 3n supplies a series satisfying all three premises. The matching `generating_unique` identifies every admissible A with this series.",
+        "preparer": "site-publication-28b13cb901cd2bf066e550f3ba128df854450c4e",
+        "reviewer": "site-review-GqW5YUXWh9NV50S7Hp4q3v0z-E1ojDpi3clc834_XGQ",
+        "source_sha256": "1c5907314fcffc48df4ff048d15b7e3f05c24d47b222ca6bd73318914860a290",
+        "target_digest": "df53b9e03207b26cde6719ddc4d72b435fda53fef72aa27fab992c5ce6dcae00"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "28b13cb901cd2bf066e550f3ba128df854450c4e",
         "sha256": "1c5907314fcffc48df4ff048d15b7e3f05c24d47b222ca6bd73318914860a290"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "df53b9e03207b26cde6719ddc4d72b435fda53fef72aa27fab992c5ce6dcae00"
     }
   }
