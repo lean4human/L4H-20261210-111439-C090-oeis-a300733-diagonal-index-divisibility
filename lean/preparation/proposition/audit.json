@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The series includes degrees zero and one as indicated by OEIS OFFSET and EXAMPLE. The two later quantifiers separately specify when vanishing and divisibility are required.",
+      "clause": "integer-ordinary-series",
+      "conclusion": "The divisibility conclusion applies to coefficients of this same series A, so the reading of a(n) is preserved throughout the proposition.",
+      "definitions": "The coefficient a(n) of the ordinary series A(x) is `coeff n A` in `PowerSeries ℤ`, with natural exponents starting at zero.",
+      "dependencies": "The target uses Mathlib's ordinary formal power series and integer coefficient operation. The fixed TrureTuring declarations justify the intended unique-series reading from outside the target.",
+      "hypotheses": "The binder fixes the coefficient ring to the integers. The three arrow premises impose the two initial coefficients and the normalized diagonal equations.",
+      "nonvacuity": "At the fixed TrureTuring revision, `generating_equation` supplies an integer series satisfying these conditions and `generating_unique` identifies it uniquely with exponent map n ↦ 3n.",
+      "quantifiers": "The outer universal quantifier ranges over integer formal series. Every such series satisfying the following defining conditions is subject to the same conclusion.",
+      "scope_and_credit": "The series is the one described by Hanna's A300733 NAME, OFFSET and EXAMPLE together. The existence and uniqueness bridge belongs to the cited TrureTuring development.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A300733 EXAMPLE begins with 1 + x and PROG initializes [1, 1]. The original divisibility includes degree one, while the vanishing equations begin at degree two.",
+      "clause": "initial-coefficients",
+      "conclusion": "These premises specify the sequence for which every positive index divides its coefficient. The constant-term premise also justifies the unit inverse used in the next premise.",
+      "definitions": "At degree zero `coeff 0 A` is the constant term A(0). At degree one `coeff 1 A` is the coefficient of x, the term a(1).",
+      "dependencies": "The ordinary coefficient operation computes both initial values. The EXAMPLE line 248 and PARI line 304 independently anchor their normalization.",
+      "hypotheses": "The two successive arrow premises require each of `coeff 0 A` and `coeff 1 A` to equal the integer one.",
+      "nonvacuity": "The existence theorem `generating_equation` establishes both initial equalities for the same series that satisfies the entire vanishing premise.",
+      "quantifiers": "The equalities at zero and one are imposed on each A introduced by the outer quantifier. Both are fixed coefficients before the quantified vanishing premise.",
+      "scope_and_credit": "The two initial values come from Hanna's A300733 EXAMPLE and PROG. They normalize the object to which Hanna's divisibility conjecture applies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The substitution is also meaningful at n = 1. Its inner series starts with x and the outer series has linear coefficient one, giving the published degree-one coefficient one.",
+      "clause": "formal-quotient",
+      "conclusion": "Taking `coeff n` of the resulting substituted series gives the ordinary degree-n diagonal coefficient in the displayed hypothesis.",
+      "definitions": "`X * invOfUnit A 1 ^ (3 * n)` is x times the 3n-th power of the formal unit inverse of A. The expression is the inner argument of `A.subst`.",
+      "dependencies": "Mathlib's unit inverse supplies the formal quotient and its substitution operation composes with the zero-constant inner series. The construction stays over the integers.",
+      "hypotheses": "The preceding normalization `coeff 0 A = 1` makes A a unit and ensures that `invOfUnit A 1` is its formal inverse. Multiplication by `X` gives the inner series constant coefficient zero.",
+      "nonvacuity": "The quotient and composition are defined on the actual normalized series, whose existence is ensured by `generating_equation` specialized to the exponent map n ↦ 3n.",
+      "quantifiers": "For each natural n occurring in the diagonal premise, the exponent is recomputed as 3n from that particular n.",
+      "scope_and_credit": "The 3n exponent and the placement of the quotient inside A are those of A300733 NAME and EXAMPLE. The unit-inverse notation is the Lean encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "NAME prints n ≥ 1. EXAMPLE shows a degree-one diagonal entry of one and describes zeros after the initial terms. PROG starts with [1, 1] and updates from degree two.",
+      "clause": "vanishing-and-boundary",
+      "conclusion": "This vanishing condition determines the normalized sequence together with the two initial coefficients. The positive-index divisibility is the separate consequent.",
+      "definitions": "`coeff n (A.subst (X * invOfUnit A 1 ^ (3 * n)))` is the ordinary coefficient [x^n] of A(x/A(x)^(3n)).",
+      "dependencies": "The boundary follows from A300733 EXAMPLE lines 248–270 and PARI line 304. `generating_unique` takes exactly this range and the same unit-inverse expression.",
+      "hypotheses": "The normalized series must give coefficient zero in the substituted series at each index allowed by the premise. The restriction on n belongs to this hypothesis.",
+      "nonvacuity": "The literal degree-one vanishing would conflict with the normalization. The stated degree-two boundary is inhabited by the fixed `generating_equation` construction.",
+      "quantifiers": "The vanishing premise quantifies over all natural n satisfying `1 < n`, equivalent to n ≥ 2 for natural indices. The same n is used in the exponent and coefficient.",
+      "scope_and_credit": "The frozen manuscript explicitly records the normalized reading of Hanna's sequence and the discrepancy in NAME. The COMMENTS conjecture retains its full independent range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is included and divides a(1) = 1. Index zero falls outside the original assertion, although a(0) is needed to define the series.",
+      "clause": "positive-index-divisibility",
+      "conclusion": "The consequent states n divides a(n) in the forward orientation of Hanna's assertion. A proof of this target establishes the conjecture on its entire stated index range.",
+      "definitions": "The coerced natural index `(n : ℤ)` is the divisor and `coeff n A : ℤ` is the dividend. Integer divisibility expresses the existence of an integer quotient.",
+      "dependencies": "`generating_unique` identifies arbitrary admissible A with `generatingSeries (fun m => 3 * m)`. Unfolding `generatingSeries` identifies its coefficients with the fixed conjecture declaration's coefficients.",
+      "hypotheses": "The consequent uses the integer series fixed by the earlier initial-coefficient and vanishing premises. The only index restriction on this consequent is positivity.",
+      "nonvacuity": "`generating_equation` and `generating_unique` show that the universal statement is about a nonempty class consisting of the normalized A300733 series.",
+      "quantifiers": "The final binder covers every natural n with `1 ≤ n`, equivalent to every positive integer index in Hanna's COMMENTS.",
+      "scope_and_credit": "Hanna's COMMENTS gives the original positive-index conjecture. TrureTuring's `hanna_conjecture_a300733` at the pinned revision supplies the complete positive proof for this specific exponent.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "44213315b0bb5dfd283a9541a6c1d6d94497b47a36e6e3eedada194af5605e32",
+  "repository": "lean4human/L4H-20261210-111439-C090-oeis-a300733-diagonal-index-divisibility",
+  "reviewer_operation": "site-review-GqW5YUXWh9NV50S7Hp4q3v0z-E1ojDpi3clc834_XGQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A300733 has one COMMENTS conjecture, which the frozen target states over all positive indices. OFFSET and EXAMPLE identify the ordinary series and the initial values, and NAME and EXAMPLE specify the exponent 3n and substitution. EXAMPLE and PROG give the degree-two start of diagonal vanishing and resolve the explicit conflict with NAME at degree one. The fixed existence and uniqueness declarations show the target concerns precisely the normalized series. Cross-referenced conjectures belong to separate OEIS entries.",
+  "source_digest": "1c5907314fcffc48df4ff048d15b7e3f05c24d47b222ca6bd73318914860a290",
+  "target_id": "proposition"
+}
