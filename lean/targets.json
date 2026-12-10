@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111439-C090-oeis-a300733-diagonal-index-divisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the terms of OEIS A300733, defined by the normalized series below. Prove or disprove Hanna’s conjecture that every positive index divides its term. In other words, is it true that\n$$\nn\\mid a(n)\\qquad\\text{for every integer }n\\ge 1?\n$$",
+          "title": "Hanna’s index-divisibility conjecture for OEIS A300733",
+          "value": "The conjecture links a coefficient’s divisibility by its index to a formal substitution whose exponent varies with that same index."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为由下述归一化形式幂级数定义的 OEIS A300733 的第 $n$ 项。证明或否证 Hanna 的猜想，即每个正下标都整除对应的项。\n$$\nn\\mid a(n)\\qquad\\text{对每个整数 }n\\ge 1.\n$$",
+          "title": "Hanna 关于 OEIS A300733 的下标整除猜想",
+          "value": "该猜想把系数能否被自身下标整除，与指数随该下标变化的形式代入联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A300733, COMMENTS, sole line, “Conjecture: n divides a(n) for n>=1.” For the generating series see NAME, OFFSET and EXAMPLE, especially the row n=1 and the sentence “such that the main diagonal consists of all zeros after the initial terms.” PROG (PARI) starts with [1, 1] and its update starts at i=2. The AUTHOR line is dated March 11, 2018.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the divisibility conjecture in OEIS A300733. TrureTuring proves the full positive-index assertion for the normalized sequence in D5.S1.Recurrence.Residue.DiagonalVanishingIndexDivisibility.hanna_conjecture_a300733 at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "28b13cb901cd2bf066e550f3ba128df854450c4e",
+        "sha256": "1c5907314fcffc48df4ff048d15b7e3f05c24d47b222ca6bd73318914860a290"
+      },
+      "state": "preparing",
+      "target_digest": "df53b9e03207b26cde6719ddc4d72b435fda53fef72aa27fab992c5ce6dcae00"
+    }
+  }
 }
